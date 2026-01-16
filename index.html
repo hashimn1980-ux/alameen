@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alameen - Real Estate AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-[--depth-obsidian] text-white heavy-scroll">
+
+    <main id="canvas-container" class="relative h-screen w-screen overflow-hidden">
+        <!-- Layer 0: Background Video -->
+        <video autoplay loop muted class="absolute top-0 left-0 w-full h-full object-cover">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-futuristic-scrolling-code-on-a-screen-34247-large.mp4" type="video/mp4">
+        </video>
+
+        <!-- Layer 1: Overlay -->
+        <div class="absolute top-0 left-0 w-full h-full" style="background: radial-gradient(circle, transparent 30%, black 100%);"></div>
+
+        <!-- Layer 2: HUD -->
+        <div id="hud" class="absolute top-0 left-0 w-full h-full flex flex-col justify-between p-8">
+            <div class="flex justify-between items-start">
+                <span class="font-mono text-[10px] blinking">COORD: 25.2048° N, 55.2708° E</span>
+            </div>
+            <div class="flex-grow flex items-center justify-center">
+                <h1 class="text-6xl font-bold tracking-[-0.04em]">CHAOS IS THE DEFAULT.</h1>
+            </div>
+            <div class="flex justify-end items-end">
+                <div class="flex items-center space-x-2">
+                    <span class="font-mono text-xs">SYSTEM_READY</span>
+                    <div class="w-3 h-3 rounded-full bg-[--scan-green] pulsing"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.27/dist/lenis.min.js"></script>
+    <script>
+        // Lenis scroll initialization for the "heavy scroll" effect
+        const lenis = new Lenis({
+            damping: 0.07,
+            smoothTouch: true,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+    </script>
+</body>
+</html>

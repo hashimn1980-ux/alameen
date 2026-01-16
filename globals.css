@@ -1,0 +1,33 @@
+:root {
+  --depth-obsidian: #050505;
+  --signal-gold: #D4AF37;
+  --scan-green: #00FF00;
+}
+
+.heavy-scroll {
+  /* This class will be used in conjunction with Lenis Scroll */
+  /* Lenis configuration in JS will set the damping */
+}
+
+.glass {
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blinking {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.pulsing {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .5;
+    }
+}
